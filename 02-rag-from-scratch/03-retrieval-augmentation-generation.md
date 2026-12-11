@@ -1,5 +1,7 @@
 # Chapter 3: Retrieval, Prompt Augmentation & Generation
 
+> **In Plain English (No Jargon):** Once the librarian hands over the top 3–5 matching index cards, we attach a strict sticky note on top: *"Answer ONLY from these cards, cite which card you used, and if the answer isn't here, say 'I don't know' instead of guessing!"* That sticky note + the cards + the user's question is **Prompt Augmentation**.
+>
 > **Goal:** Assemble retrieved chunks into a grounded prompt that **stops hallucinations**, enforces **citations**, and safely replies **"I don't know"** when facts are missing.
 
 ---

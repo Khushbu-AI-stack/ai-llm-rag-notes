@@ -1,5 +1,7 @@
 # Chapter 2: Chunking, Embeddings & Vector Databases
 
+> **In Plain English (No Jargon):** You can't stuff a 500-page manual into one chat message. So you cut it into small **index cards** (*Chunking*), label each card by **meaning** instead of exact spelling so *"money back"* matches *"refund"* (*Embeddings*), and store them on a fast **meaning-sorted shelf** (*Vector DB*).
+>
 > **Goal:** Master the **3 core building blocks of Retrieval** — slicing documents, turning meaning into numbers, and searching millions of vectors in milliseconds — with text and visuals side by side.
 
 ---

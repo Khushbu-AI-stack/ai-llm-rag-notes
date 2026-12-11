@@ -1,5 +1,7 @@
 # AI, LLM & RAG Notes — Visual Guide From Scratch
 
+> **New to AI or non-technical?** Start with the **[5-Minute Zero-Jargon Story (No Math, No Code) →](./00-start-here-plain-english.md)** first, then come back here for the visual diagrams and Python code!
+>
 > **Learn smoothly without clicking back and forth:** Every concept below pairs its **plain-English notes & examples** right beside its **visual diagram**.
 
 ---

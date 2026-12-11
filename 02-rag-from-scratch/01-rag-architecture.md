@@ -1,5 +1,7 @@
 # Chapter 1: End-to-End RAG Architecture
 
+> **In Plain English (No Jargon):** Think of RAG like an **open-book exam**. Before the exam starts, you organize your textbook into small index cards on a shelf (*Phase 1: Preparation*). When someone asks a question, a librarian grabs the top matching cards and hands them to the AI so it answers only from those cards (*Phase 2: Answering*).
+>
 > **Goal:** Understand both halves of a RAG system — **Phase 1 (Offline Ingestion)** and **Phase 2 (Online Query)** — right beside the full architecture diagram.
 
 ---

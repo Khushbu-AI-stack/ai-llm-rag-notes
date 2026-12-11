@@ -1,5 +1,7 @@
 # Chapter 4: Production RAG — Improving Accuracy & Evaluation
 
+> **In Plain English (No Jargon):** Basic RAG works on simple questions, but real users ask messy questions (*"What about error code ERR_4092?"*). Production RAG upgrades the librarian to search by **both exact codes AND meaning** (*Hybrid Search*), double-check the best cards (*Reranking*), and grade the system like a strict teacher checking *(1) right cards? (2) no made-up facts? (3) helpful answer?*
+>
 > **Goal:** Upgrade from basic "toy RAG" to **production-grade RAG** (Hybrid Search, Reranking, Metadata Filtering, Query Rewriting) and evaluate accuracy scientifically using the **RAG Evaluation Triad**.
 
 ---
