@@ -68,4 +68,4 @@ Regular vector search is awesome for **"find the paragraph about X"**, but strug
 
 ---
 
-[← Previous: Chapter 2 — Keeping Files Fresh, Private & Fast](./02-production-ops-sync-security.md) | [Home](../README.md) | [Next: Chapter 4 — Automatic RAG Testing →](./04-automated-rag-eval-pipeline.md)
+[← Previous: Chapter 2 — Keeping Files Fresh, Private & Fast](./02-production-ops-sync-security.md) | [Home](../README.md) | [Next: Chapter 4 — Automatic RAG Testing →](./04-automated-rag-eval-pipeline.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

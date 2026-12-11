@@ -82,4 +82,4 @@ It runs all 7 test cases (5 answerable + 2 unanswerable traps) and prints **Reca
 
 ---
 
-[← Previous: Chapter 3 — Agentic RAG & GraphRAG](./03-agentic-rag-and-graphrag.md) | [Home](../README.md) | [Next: Try the Python Code →](../03-hands-on-code/README.md)
+[← Previous: Chapter 3 — Agentic RAG & GraphRAG](./03-agentic-rag-and-graphrag.md) | [Home](../README.md) | [Next: Try the Python Code →](../03-hands-on-code/README.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

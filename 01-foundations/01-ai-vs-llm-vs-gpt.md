@@ -59,4 +59,4 @@ Every LLM is an AI, **but not every AI is an LLM**:
 
 ---
 
-[← Home](../README.md) | [Next: Chapter 2 — How LLMs Learn →](./02-how-llms-work-and-training.md)
+[← Home](../README.md) | [Next: Chapter 2 — How LLMs Learn →](./02-how-llms-work-and-training.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

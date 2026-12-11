@@ -89,4 +89,4 @@ Before sending text to an external AI API, scrub sensitive numbers (credit cards
 
 ---
 
-[← Previous: Chapter 1 — Reading Messy PDFs & Tables](./01-document-parsing-pdfs-tables.md) | [Home](../README.md) | [Next: Chapter 3 — Agentic RAG & GraphRAG →](./03-agentic-rag-and-graphrag.md)
+[← Previous: Chapter 1 — Reading Messy PDFs & Tables](./01-document-parsing-pdfs-tables.md) | [Home](../README.md) | [Next: Chapter 3 — Agentic RAG & GraphRAG →](./03-agentic-rag-and-graphrag.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

@@ -80,4 +80,4 @@ Regarding parental leave, I couldn't find that information in the provided docum
 
 ---
 
-[← Previous: Chapter 2 — Cutting Files & Searching by Meaning](./02-chunking-embeddings-vector-db.md) | [Home](../README.md) | [Next: Chapter 4 — Improving Accuracy & Testing RAG →](./04-advanced-rag-and-evaluation.md)
+[← Previous: Chapter 2 — Cutting Files & Searching by Meaning](./02-chunking-embeddings-vector-db.md) | [Home](../README.md) | [Next: Chapter 4 — Improving Accuracy & Testing RAG →](./04-advanced-rag-and-evaluation.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

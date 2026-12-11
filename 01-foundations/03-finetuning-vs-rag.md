@@ -81,4 +81,4 @@ If you can already train an AI with your own examples (Fine-Tuning), why do so m
 
 ---
 
-[← Previous: Chapter 2 — How LLMs Learn](./02-how-llms-work-and-training.md) | [Home](../README.md) | [Next: Part 2 — How RAG Works Step by Step →](../02-rag-from-scratch/01-rag-architecture.md)
+[← Previous: Chapter 2 — How LLMs Learn](./02-how-llms-work-and-training.md) | [Home](../README.md) | [Next: Part 2 — How RAG Works Step by Step →](../02-rag-from-scratch/01-rag-architecture.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

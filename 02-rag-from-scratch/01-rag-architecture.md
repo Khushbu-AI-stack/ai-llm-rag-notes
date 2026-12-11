@@ -62,4 +62,4 @@ Suppose your company has a 100-page `policies.pdf`.
 
 ---
 
-[← Previous: Fine-Tuning vs RAG](../01-foundations/03-finetuning-vs-rag.md) | [Home](../README.md) | [Next: Chapter 2 — Cutting Files & Searching by Meaning →](./02-chunking-embeddings-vector-db.md)
+[← Previous: Fine-Tuning vs RAG](../01-foundations/03-finetuning-vs-rag.md) | [Home](../README.md) | [Next: Chapter 2 — Cutting Files & Searching by Meaning →](./02-chunking-embeddings-vector-db.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

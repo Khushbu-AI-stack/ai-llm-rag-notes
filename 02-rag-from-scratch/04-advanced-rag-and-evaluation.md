@@ -66,4 +66,4 @@ Because RAG has **two halves** (Search + Writing), always check **which half fai
 
 ---
 
-[← Previous: Chapter 3 — Stopping Hallucinations](./03-retrieval-augmentation-generation.md) | [Home](../README.md) | [Next: Part 3 — Handling Messy PDFs & Tables →](../04-production-and-nextgen-rag/01-document-parsing-pdfs-tables.md)
+[← Previous: Chapter 3 — Stopping Hallucinations](./03-retrieval-augmentation-generation.md) | [Home](../README.md) | [Next: Part 3 — Handling Messy PDFs & Tables →](../04-production-and-nextgen-rag/01-document-parsing-pdfs-tables.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

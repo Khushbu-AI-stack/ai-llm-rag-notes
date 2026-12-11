@@ -56,4 +56,4 @@ About **half of all real-world RAG mistakes happen before search even starts** �
 
 ---
 
-[← Previous: Improving Accuracy & Checking Quality](../02-rag-from-scratch/04-advanced-rag-and-evaluation.md) | [Home](../README.md) | [Next: Chapter 2 — Keeping Files Fresh, Private & Fast →](./02-production-ops-sync-security.md)
+[← Previous: Improving Accuracy & Checking Quality](../02-rag-from-scratch/04-advanced-rag-and-evaluation.md) | [Home](../README.md) | [Next: Chapter 2 — Keeping Files Fresh, Private & Fast →](./02-production-ops-sync-security.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

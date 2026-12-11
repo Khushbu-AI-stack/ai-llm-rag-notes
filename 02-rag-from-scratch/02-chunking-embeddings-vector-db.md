@@ -71,4 +71,4 @@ Example:
 
 ---
 
-[← Previous: Chapter 1 — How RAG Works](./01-rag-architecture.md) | [Home](../README.md) | [Next: Chapter 3 — Stopping Hallucinations With Grounded Prompts →](./03-retrieval-augmentation-generation.md)
+[← Previous: Chapter 1 — How RAG Works](./01-rag-architecture.md) | [Home](../README.md) | [Next: Chapter 3 — Stopping Hallucinations With Grounded Prompts →](./03-retrieval-augmentation-generation.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

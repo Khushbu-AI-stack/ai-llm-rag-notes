@@ -68,4 +68,4 @@ Output:  "Paris"
 
 ---
 
-[← Previous: Chapter 1 — AI vs LLM vs GPT](./01-ai-vs-llm-vs-gpt.md) | [Home](../README.md) | [Next: Chapter 3 — Fine-Tuning vs RAG →](./03-finetuning-vs-rag.md)
+[← Previous: Chapter 1 — AI vs LLM vs GPT](./01-ai-vs-llm-vs-gpt.md) | [Home](../README.md) | [Next: Chapter 3 — Fine-Tuning vs RAG →](./03-finetuning-vs-rag.md) | [Play Live Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)
