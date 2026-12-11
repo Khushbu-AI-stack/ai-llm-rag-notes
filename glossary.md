@@ -43,4 +43,4 @@ A simple, everyday-English reference for every AI, LLM, and RAG word used in thi
 
 ---
 
-[← Back to Home](./README.md) | [Take the 24-Question Quiz →](./quiz/index.html)
+[← Back to Home](./README.md) | [Play the 24-Question Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

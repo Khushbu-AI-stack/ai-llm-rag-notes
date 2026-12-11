@@ -42,4 +42,4 @@ python3 03-hands-on-code/production_rag_chroma.py
 
 ---
 
-[← Back to Home](../README.md) | [← Take the 24-Question Quiz](../quiz/index.html)
+[← Back to Home](../README.md) | [Play the 24-Question Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)

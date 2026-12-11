@@ -197,7 +197,7 @@
         <h1>AI, LLM &amp; RAG Knowledge Quiz</h1>
         <p>Test your understanding in plain English — instant explanations for every answer.</p>
       </div>
-      <a class="link-back" href="../README.md">← Back to Handbook</a>
+      <a class="link-back" href="https://github.com/Khushbu-AI-stack/ai-llm-rag-notes" target="_blank" rel="noopener">← Back to Handbook</a>
     </div>
 
     <!-- Start Screen -->
@@ -393,8 +393,9 @@
 
         const box = $("explanationBox");
         box.className = `explanation ${isCorrect ? "good" : "bad"}`;
+        const ghChapterUrl = `https://github.com/Khushbu-AI-stack/ai-llm-rag-notes/blob/main/${q.chapter}`;
         box.innerHTML = `<strong>${isCorrect ? "Correct!" : "Not quite — here's why:"}</strong> ${q.explanation}
-          <div style="margin-top:6px; font-size:0.82rem;">Review: <a href="../${q.chapter}">${q.chapter}</a></div>`;
+          <div style="margin-top:6px; font-size:0.82rem;">Review: <a href="${ghChapterUrl}" target="_blank" rel="noopener">${q.chapter}</a></div>`;
         box.classList.remove("hidden");
         $("nextBtn").disabled = false;
       }

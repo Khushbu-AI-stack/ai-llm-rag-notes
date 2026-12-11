@@ -4,7 +4,7 @@ Welcome! This guide explains **AI, LLMs, and RAG** from scratch using simple lan
 
 > **Quick Links:**
 > - **New to AI?** Read the **[5-Minute Story Overview →](./00-start-here-plain-english.md)**
-> - **Test yourself (24 Questions):** Open **[quiz/index.html](./quiz/index.html)** in your browser or run `python3 quiz/quiz_cli.py`
+> - **Test yourself (24 Questions):** **[Play the Live Interactive Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)** *(or try the [in-GitHub Markdown Quiz](./quiz/QUIZ.md) / `python3 quiz/quiz_cli.py`)*
 > - **Quick definitions:** Check the **[A–Z Glossary](./glossary.md)**
 
 ---
@@ -239,7 +239,7 @@ Welcome! This guide explains **AI, LLMs, and RAG** from scratch using simple lan
 
 ## Part 4: Try the Code & Quiz Yourself
 
-* **Interactive Quiz (24 Questions):** Open [`quiz/index.html`](./quiz/index.html) in your browser or run:
+* **Interactive Quiz (24 Questions):** **[Play Live in Your Browser →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)** · [In-GitHub Click-to-Reveal Quiz](./quiz/QUIZ.md) · Terminal:
   ```bash
   python3 quiz/quiz_cli.py
   ```

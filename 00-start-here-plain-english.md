@@ -58,7 +58,7 @@ Even in an open-book exam, **three things can go wrong** — so teams test all t
 ---
 
 ## Where to Go Next
-- **Check your understanding:** Open **[quiz/index.html](./quiz/index.html)** in your browser (or run `python3 quiz/quiz_cli.py`).
+- **Check your understanding:** **[Play the Live 24-Question Quiz →](https://khushbu-ai-stack.github.io/ai-llm-rag-notes/quiz/)** *(or [In-GitHub Quiz](./quiz/QUIZ.md) / `python3 quiz/quiz_cli.py`)*.
 - **See the visual diagrams:** Go back to **[Home](./README.md)**.
 - **Try the Python scripts:** Check **[03-hands-on-code/README.md](./03-hands-on-code/README.md)**.
 - **Look up any term:** Open the **[Glossary](./glossary.md)**.
