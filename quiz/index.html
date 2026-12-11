@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI, LLM &amp; RAG Knowledge Quiz</title>
+  <style>
+    :root {
+      --bg: #f8f3ec;
+      --surface: #ffffff;
+      --surface-2: #faf5ee;
+      --border: rgba(92, 68, 48, 0.14);
+      --border-strong: rgba(92, 68, 48, 0.26);
+      --text: #2c241e;
+      --text-soft: #635548;
+      --text-muted: #8a7a6c;
+      --accent: #b85a34;
+      --accent-hover: #9f4a28;
+      --accent-soft: rgba(184, 90, 52, 0.11);
+      --green: #2e7d5b;
+      --green-soft: rgba(46, 125, 91, 0.12);
+      --red: #c2493b;
+      --red-soft: rgba(194, 73, 59, 0.11);
+      --amber: #b46d1e;
+      --amber-soft: rgba(180, 109, 30, 0.13);
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(72, 50, 32, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #fdfaf5 0%, var(--bg) 55%, #f1e8dc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 18px 48px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .header h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+    .header p { color: var(--text-soft); font-size: 0.9rem; margin-top: 2px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .hidden { display: none !important; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pill-muted { background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border); }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+    .topic-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .topic-btn:hover { border-color: var(--accent); background: #fff; }
+    .topic-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(184, 90, 52, 0.14);
+    }
+    .topic-btn strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
+    .topic-btn span { font-size: 0.78rem; color: var(--text-soft); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: #efe6da; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: #ece3d7;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c46840, #2e7d5b);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; line-height: 1.45; }
+    .options { display: grid; gap: 10px; }
+    .option-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.94rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      transition: all 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: #fff; }
+    .option-key {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #efe6da;
+      color: var(--text-soft);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .option-btn.correct { border-color: var(--green); background: var(--green-soft); color: #194d36; }
+    .option-btn.correct .option-key { background: var(--green); color: #fff; }
+    .option-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7e251c; }
+    .option-btn.wrong .option-key { background: var(--red); color: #fff; }
+    .explanation {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      font-size: 0.91rem;
+    }
+    .explanation.good { border-left-color: var(--green); background: var(--green-soft); }
+    .explanation.bad { border-left-color: var(--red); background: var(--red-soft); }
+    .explanation a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; flex-wrap: wrap; }
+    .score-hero {
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .score-big { font-size: 2.5rem; font-weight: 800; color: var(--accent); }
+    .breakdown { display: grid; gap: 10px; margin: 14px 0 20px; }
+    .bd-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .link-back { color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>AI, LLM &amp; RAG Knowledge Quiz</h1>
+        <p>Test your understanding in plain English — instant explanations for every answer.</p>
+      </div>
+      <a class="link-back" href="../README.md">← Back to Handbook</a>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startCard" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2>Choose a Quiz Track</h2>
+        <span class="pill" id="totalBankBadge">24 Questions</span>
+      </div>
+      <p style="color:var(--text-soft); font-size:0.9rem; margin-top:6px;">
+        Pick a quick mix, all 24 questions, or drill one specific chapter.
+      </p>
+
+      <div id="topicGrid" class="topic-grid"></div>
+
+      <div class="actions">
+        <label style="font-size:0.86rem; color:var(--text-soft); display:flex; align-items:center; gap:7px; cursor:pointer;">
+          <input type="checkbox" id="shuffleToggle" checked style="accent-color:var(--accent);" />
+          Shuffle question order
+        </label>
+        <button id="startBtn" class="btn btn-primary">Start Quiz →</button>
+      </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizCard" class="card hidden">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="q-meta">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span id="qCounter" class="pill">Question 1 / 8</span>
+          <span id="qTopic" class="pill pill-muted">Topic</span>
+          <span id="qDiff" class="pill pill-muted">Beginner</span>
+        </div>
+        <span id="liveScore" class="pill pill-green">Score: 0</span>
+      </div>
+      <div id="qText" class="q-text"></div>
+      <div id="optionsWrap" class="options"></div>
+      <div id="explanationBox" class="explanation hidden"></div>
+      <div class="actions">
+        <button id="quitBtn" class="btn btn-secondary">← Change Track</button>
+        <button id="nextBtn" class="btn btn-primary" disabled>Next Question →</button>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="resultCard" class="card hidden">
+      <div class="score-hero">
+        <div id="finalPct" class="score-big">0%</div>
+        <div id="finalSummary" style="font-weight:700; font-size:1.05rem; margin-top:4px;"></div>
+        <p id="finalNote" style="color:var(--text-soft); font-size:0.9rem; margin-top:4px;"></p>
+      </div>
+      <h3 style="font-size:1rem;">Mastery by Topic</h3>
+      <div id="topicBreakdown" class="breakdown"></div>
+      <div class="actions">
+        <button id="homeBtn" class="btn btn-secondary">All Tracks</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="retryMissedBtn" class="btn btn-secondary hidden">Retry Missed Only</button>
+          <button id="retryAllBtn" class="btn btn-primary">Retake Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script>
+    (() => {
+      const bank = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS : [];
+      const topics = [...new Set(bank.map((q) => q.topic))];
+      let selectedMode = "quick";
+      let deck = [];
+      let idx = 0;
+      let score = 0;
+      let answered = false;
+      let missed = [];
+      let topicStats = {};
+
+      const $ = (id) => document.getElementById(id);
+      $("totalBankBadge").textContent = `${bank.length} Questions`;
+
+      const modes = [
+        { id: "quick", title: "Quick Knowledge Check", desc: "8 balanced questions across all 4 topics" },
+        { id: "all", title: "Full Mastery Exam", desc: `All ${bank.length} questions from start to finish` },
+        ...topics.map((t) => ({
+          id: `topic:${t}`,
+          title: t,
+          desc: `${bank.filter((q) => q.topic === t).length} focused questions`,
+        })),
+      ];
+
+      function renderTopicGrid() {
+        $("topicGrid").innerHTML = modes
+          .map(
+            (m) => `
+            <button type="button" class="topic-btn ${m.id === selectedMode ? "selected" : ""}" data-mode="${m.id}">
+              <strong>${m.title}</strong>
+              <span>${m.desc}</span>
+            </button>`
+          )
+          .join("");
+        $("topicGrid").querySelectorAll(".topic-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedMode = btn.dataset.mode;
+            renderTopicGrid();
+          });
+        });
+      }
+
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function buildDeck(customList = null) {
+        const doShuffle = $("shuffleToggle").checked;
+        if (customList) return doShuffle ? shuffle(customList) : [...customList];
+        if (selectedMode === "all") return doShuffle ? shuffle(bank) : [...bank];
+        if (selectedMode === "quick") {
+          const picked = [];
+          topics.forEach((t) => {
+            const qs = shuffle(bank.filter((q) => q.topic === t));
+            picked.push(...qs.slice(0, 2));
+          });
+          return doShuffle ? shuffle(picked) : picked;
+        }
+        const topicName = selectedMode.replace(/^topic:/, "");
+        const list = bank.filter((q) => q.topic === topicName);
+        return doShuffle ? shuffle(list) : list;
+      }
+
+      function startQuiz(customList = null) {
+        deck = buildDeck(customList);
+        idx = 0;
+        score = 0;
+        missed = [];
+        topicStats = {};
+        $("startCard").classList.add("hidden");
+        $("resultCard").classList.add("hidden");
+        $("quizCard").classList.remove("hidden");
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const q = deck[idx];
+        answered = false;
+        $("progressFill").style.width = `${(idx / deck.length) * 100}%`;
+        $("qCounter").textContent = `Question ${idx + 1} / ${deck.length}`;
+        $("qTopic").textContent = q.topic;
+        $("qDiff").textContent = q.difficulty;
+        $("liveScore").textContent = `Score: ${score}`;
+        $("qText").textContent = q.question;
+        $("explanationBox").classList.add("hidden");
+        $("nextBtn").disabled = true;
+        $("nextBtn").textContent = idx === deck.length - 1 ? "See My Results →" : "Next Question →";
+
+        const letters = ["A", "B", "C", "D"];
+        $("optionsWrap").innerHTML = q.options
+          .map(
+            (opt, i) => `
+            <button type="button" class="option-btn" data-idx="${i}">
+              <span class="option-key">${letters[i]}</span>
+              <span>${opt}</span>
+            </button>`
+          )
+          .join("");
+        $("optionsWrap").querySelectorAll(".option-btn").forEach((btn) => {
+          btn.addEventListener("click", () => pickAnswer(Number(btn.dataset.idx)));
+        });
+      }
+
+      function pickAnswer(choice) {
+        if (answered) return;
+        answered = true;
+        const q = deck[idx];
+        const isCorrect = choice === q.answer;
+        if (!topicStats[q.topic]) topicStats[q.topic] = { correct: 0, total: 0 };
+        topicStats[q.topic].total += 1;
+        if (isCorrect) {
+          score += 1;
+          topicStats[q.topic].correct += 1;
+        } else {
+          missed.push(q);
+        }
+        $("liveScore").textContent = `Score: ${score}`;
+
+        $("optionsWrap").querySelectorAll(".option-btn").forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === q.answer) btn.classList.add("correct");
+          else if (i === choice) btn.classList.add("wrong");
+        });
+
+        const box = $("explanationBox");
+        box.className = `explanation ${isCorrect ? "good" : "bad"}`;
+        box.innerHTML = `<strong>${isCorrect ? "Correct!" : "Not quite — here's why:"}</strong> ${q.explanation}
+          <div style="margin-top:6px; font-size:0.82rem;">Review: <a href="../${q.chapter}">${q.chapter}</a></div>`;
+        box.classList.remove("hidden");
+        $("nextBtn").disabled = false;
+      }
+
+      function showResults() {
+        $("quizCard").classList.add("hidden");
+        $("resultCard").classList.remove("hidden");
+        const pct = Math.round((score / Math.max(1, deck.length)) * 100);
+        $("finalPct").textContent = `${pct}%`;
+        $("finalSummary").textContent = `${score} out of ${deck.length} correct`;
+        $("finalNote").textContent =
+          pct >= 85
+            ? "Interview-ready mastery! You understand both the plain-English concepts and production RAG mechanics."
+            : pct >= 60
+            ? "Solid foundation! Retry the missed questions and review the linked chapters below."
+            : "Great starting check — read the 5-minute Plain-English Guide first, then retake!";
+
+        $("topicBreakdown").innerHTML = Object.entries(topicStats)
+          .map(([topic, st]) => {
+            const p = Math.round((st.correct / st.total) * 100);
+            return `<div class="bd-row">
+              <strong>${topic}</strong>
+              <span class="pill ${p >= 80 ? "pill-green" : ""}">${st.correct}/${st.total} (${p}%)</span>
+            </div>`;
+          })
+          .join("");
+
+        $("retryMissedBtn").classList.toggle("hidden", missed.length === 0);
+      }
+
+      $("startBtn").addEventListener("click", () => startQuiz());
+      $("nextBtn").addEventListener("click", () => {
+        if (idx < deck.length - 1) {
+          idx += 1;
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      });
+      $("quitBtn").addEventListener("click", () => {
+        $("quizCard").classList.add("hidden");
+        $("startCard").classList.remove("hidden");
+      });
+      $("homeBtn").addEventListener("click", () => {
+        $("resultCard").classList.add("hidden");
+        $("startCard").classList.remove("hidden");
+      });
+      $("retryAllBtn").addEventListener("click", () => startQuiz());
+      $("retryMissedBtn").addEventListener("click", () => startQuiz(missed));
+
+      renderTopicGrid();
+    })();
+  </script>
+</body>
+</html>

@@ -61,6 +61,7 @@ Even in an open-book exam, **two different things can go wrong** — so good tea
 ---
 
 ## Where to Go Next
+- **Check your understanding right now:** Open **[quiz/index.html](./quiz/index.html)** in your browser (or run `python3 quiz/quiz_cli.py`) for a 24-question interactive quiz with plain-English explanations!
 - Want visuals + diagrams? Go back to the **[Visual Guide Home](./README.md)**.
 - Want to see this running in **zero-dependency Python**? Jump to **[03-hands-on-code/minimal_rag_from_scratch.py](./03-hands-on-code/minimal_rag_from_scratch.py)** and **[evaluate_rag.py](./03-hands-on-code/evaluate_rag.py)**.
 - Stuck on a buzzword? Check the **[Glossary](./glossary.md)**.

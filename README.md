@@ -2,6 +2,8 @@
 
 > **New to AI or non-technical?** Start with the **[5-Minute Zero-Jargon Story (No Math, No Code) →](./00-start-here-plain-english.md)** first, then come back here for the visual diagrams and Python code!
 >
+> **Test your knowledge anytime (24 Questions):** Open **[quiz/index.html](./quiz/index.html)** in your browser (zero install, instant plain-English explanations & mastery breakdown) or run `python3 quiz/quiz_cli.py` in your terminal!
+>
 > **Learn smoothly without clicking back and forth:** Every concept below pairs its **plain-English notes & examples** right beside its **visual diagram**.
 
 ---
