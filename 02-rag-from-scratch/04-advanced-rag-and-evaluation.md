@@ -1,27 +1,25 @@
-# Chapter 4: Production RAG — Improving Accuracy & Evaluation
+# Chapter 4: Improving Accuracy & Checking Quality
 
-> **In Plain English (No Jargon):** Basic RAG works on simple questions, but real users ask messy questions (*"What about error code ERR_4092?"*). Production RAG upgrades the librarian to search by **both exact codes AND meaning** (*Hybrid Search*), double-check the best cards (*Reranking*), and grade the system like a strict teacher checking *(1) right cards? (2) no made-up facts? (3) helpful answer?*
->
-> **Goal:** Upgrade from basic "toy RAG" to **production-grade RAG** (Hybrid Search, Reranking, Metadata Filtering, Query Rewriting) and evaluate accuracy scientifically using the **RAG Evaluation Triad**.
+Basic RAG works great on clean demo questions, but real users ask messy follow-up questions and search for exact codes like `ERR_4092`. Here is how teams upgrade RAG for real users — and how they test it scientifically.
 
 ---
 
-## 1. Advanced Retrieval & The RAG Triad (Side-by-Side)
+## 1. Making Search Smarter & Grading the Result (Side-by-Side)
 
 <table>
   <tr>
     <td width="46%" valign="top">
-      <h3>Making RAG Production-Ready</h3>
+      <h3>Three Accuracy Upgrades</h3>
       <ul>
-        <li><strong>Query Rewriting:</strong> Turns vague follow-ups (<em>"Does it support SSO?"</em>) into clear standalone search queries.</li>
-        <li><strong>Hybrid Search (BM25 + Vector):</strong> Combines exact keyword matching (<code>ERR_4092</code>, SKUs) with semantic meaning (<code>refund</code> ↔ <code>money back</code>) to fetch Top 20 candidates.</li>
-        <li><strong>Reranker (Cross-Encoder):</strong> Reads <code>(Query + Chunk)</code> together to re-score the Top 20 and pick the sharpest <strong>Top 3–5</strong>.</li>
+        <li><strong>Query Rewriting:</strong> Turns vague follow-up questions (<em>"Does it work offline?"</em>) into clear standalone questions (<em>"Does the mobile app work offline?"</em>) before searching.</li>
+        <li><strong>Hybrid Search (Words + Meaning):</strong> Combines exact keyword search (<strong>BM25</strong> — great for error codes like <code>ERR_4092</code> and product IDs) with meaning search (<strong>Vector</strong> — great for synonyms like <em>refund</em> ↔ <em>money back</em>).</li>
+        <li><strong>Reranking (Second Check):</strong> First grabs the top 20 candidate paragraphs quickly, then uses a careful reader (<em>cross-encoder reranker</em>) to pick only the sharpest <strong>Top 3–5</strong>.</li>
       </ul>
-      <h4>Measuring Accuracy (The RAG Triad):</h4>
+      <h4>Three Quality Checks (The RAG Triad):</h4>
       <ol>
-        <li><strong>Context Relevance:</strong> Did we retrieve the right chunks?</li>
-        <li><strong>Faithfulness:</strong> Zero hallucinations beyond context?</li>
-        <li><strong>Answer Relevance:</strong> Did we actually answer the user?</li>
+        <li><strong>Context Relevance:</strong> Did search find the right paragraphs?</li>
+        <li><strong>Faithfulness:</strong> Did the AI stick strictly to those paragraphs with zero made-up facts?</li>
+        <li><strong>Answer Relevance:</strong> Did the reply actually answer what the user asked?</li>
       </ol>
     </td>
     <td width="54%" valign="middle">
@@ -32,9 +30,9 @@
 
 ---
 
-## 2. Metadata Filtering (Freshness + Access Control)
+## 2. Filtering Before Searching (Freshness & Privacy)
 
-Filter **during** vector search so stale docs and restricted files never leak into prompts:
+Attach simple tags (metadata) to every paragraph — like `department`, `year`, and `access_level` — so search skips outdated files and private documents right away:
 
 ```python
 results = vector_db.search(
@@ -46,26 +44,26 @@ results = vector_db.search(
 
 ---
 
-## 3. Debugging RAG Failures Using Evaluation Metrics
+## 3. How to Debug a Wrong RAG Answer
 
-A RAG system has **two halves** — evaluate **Retrieval** and **Generation** separately:
+Because RAG has **two halves** (Search + Writing), always check **which half failed**:
 
-| Metric | What It Measures | If Low, Fix... |
+| Check | What It Asks | If It Fails, Fix This... |
 | :--- | :--- | :--- |
-| **Recall@K / Precision@K** | Are the ground-truth chunks inside your Top-K results? | Chunking size, embedding model, Hybrid Search |
-| **Context Relevance** *(Query ↔ Context)* | Do retrieved chunks actually match the user's question? | Hybrid Search, Reranker, Metadata Filters, Query Rewriting |
-| **Faithfulness** *(Context ↔ Answer)* | Is every claim supported by retrieved chunks (no hallucination)? | Stricter System Prompt, `temperature = 0.0`, stronger LLM |
-| **Answer Relevance** *(Query ↔ Answer)* | Does the final output directly answer the user? | Prompt template, Top-K tuning |
+| **Recall@K** | Did the right paragraph show up in the Top K search results? | Chunk size, overlap, embedding model, or add Hybrid Search |
+| **Context Relevance** | Are the retrieved paragraphs actually related to the question? | Hybrid Search, Reranking, Metadata Filters, or Query Rewriting |
+| **Faithfulness** | Is every single fact in the reply backed by the retrieved notes? | Stricter System Rules, `temperature = 0.0`, or a stronger AI model |
+| **Answer Relevance** | Did the AI directly answer the user's question? | Prompt wording or adjusting how many chunks (`top_k`) you send |
 
-> **Golden Debugging Rule:** **80% of RAG failures are Retrieval failures, not LLM failures!** Always inspect the retrieved Top-K chunks before blaming the LLM.
+> **Golden Debugging Rule:** Around **80% of RAG mistakes are search mistakes, not AI mistakes!** Always check the retrieved paragraphs first before blaming the LLM.
 
 ---
 
 ## 4. Quick Self-Check
 
-1. Pure vector search fails on `"API error code 503-AX"`. What fixes it? *(**Hybrid Search** — adding BM25 keyword search.)*
-2. Retrieved chunks have the right answer, yet the LLM still invented extra claims. Which Triad metric failed? *(**Faithfulness / Groundedness**.)*
+1. Meaning search misses an exact error code like `"ERR_4092"`. What fixes it? *(**Hybrid Search** — adding exact keyword search alongside meaning search.)*
+2. The retrieved paragraph clearly says `"14 days"`, yet the AI replies `"30 days"`. Which check failed? *(**Faithfulness** — search worked, but the AI hallucinated.)*
 
 ---
 
-[← Previous: Chapter 3 — Retrieval, Prompt Augmentation & Generation](./03-retrieval-augmentation-generation.md) | [Home](../README.md) | [Next: Part 3 — Real-World Document Parsing →](../04-production-and-nextgen-rag/01-document-parsing-pdfs-tables.md)
+[← Previous: Chapter 3 — Stopping Hallucinations](./03-retrieval-augmentation-generation.md) | [Home](../README.md) | [Next: Part 3 — Handling Messy PDFs & Tables →](../04-production-and-nextgen-rag/01-document-parsing-pdfs-tables.md)

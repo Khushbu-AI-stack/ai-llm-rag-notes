@@ -1,45 +1,45 @@
-# Hands-On RAG Code & Automated Evaluation
+# Hands-On Python Scripts (From Zero Setup to Real Vector DB)
 
-This folder gives you **3 progressive, runnable Python scripts** — from pure-Python math all the way to a real ChromaDB + Neural Embeddings + RBAC stack and automated CI/CD evaluation.
+This folder includes **3 small, readable Python scripts** — starting with zero extra installs and building up to a real vector database with user permissions and automatic scoring.
 
 ---
 
-## 1. Zero-Dependency RAG From Scratch (Run Immediately!)
+## 1. Simple RAG From Scratch (Runs Immediately!)
 
 ```bash
 python3 03-hands-on-code/minimal_rag_from_scratch.py
 ```
 
-* **Needs:** Nothing (Python standard library only, zero API keys).
-* **Shows:** Overlap chunking → TF-IDF vectors → Cosine Similarity → Grounded `<context>` prompt → Safe *"I don't know"* refusal.
+* **What you need:** Only Python (no installs, no API key).
+* **What you'll see:** Cutting 3 sample policies into overlapping chunks → turning text into searchable numbers → finding the top matching chunks → printing the exact grounded prompt → safely saying *"I don't know"* on a question that isn't in the docs.
 
 ---
 
-## 2. Automated RAG Evaluation Pipeline (Run Immediately!)
+## 2. Automatic RAG Scorecard (Runs Immediately!)
 
 ```bash
 python3 03-hands-on-code/evaluate_rag.py
 ```
 
-* **Needs:** Nothing (Python standard library only).
-* **Shows:** Runs a 7-case **Golden Dataset** (answerable + exact error codes + unanswerable edge cases), computes **Recall@K**, **MRR**, **Keyword Grounding**, and **Refusal Accuracy**, and exits with a CI/CD **PASS/FAIL** quality gate!
+* **What you need:** Only Python (no installs, no API key).
+* **What you'll see:** Runs 7 test cases (5 real policy questions + 2 unanswerable traps), scores **Recall@2**, **MRR**, **Keyword Grounding**, and **Refusal Accuracy**, and prints a **PASS / FAIL** gate.
 
 ---
 
-## 3. Production-Style RAG With ChromaDB, Neural Embeddings & RBAC
+## 3. Real Vector Database Example (ChromaDB + Permissions + Smart Updates)
 
 ```bash
 pip install -r 03-hands-on-code/requirements.txt
 python3 03-hands-on-code/production_rag_chroma.py
 ```
 
-* **Optional (real LLM generation):** Set `export OPENAI_API_KEY="sk-..."` before running. Without an API key, it runs in offline retrieval mode so you can still test real neural semantic search (`"money back"` ↔ `"refund"`) and RBAC security!
-* **Shows:**
-  * Real dense neural embeddings (`sentence-transformers/all-MiniLM-L6-v2`)
-  * Persistent Vector DB (`ChromaDB`)
-  * **Incremental SHA-256 Sync** (skips unchanged docs, replaces updated docs cleanly)
-  * **RBAC Security Filter** (`employee` cannot retrieve `hr_admin` confidential salary docs!)
+* **Optional real LLM replies:** Set `export OPENAI_API_KEY="sk-..."` before running. Even without an API key, it still runs real meaning-based search (`"money back"` ↔ `"refund"`) and permission checks locally!
+* **What you'll see:**
+  * Real meaning-based embeddings (`sentence-transformers/all-MiniLM-L6-v2`)
+  * Saved local Vector Database (`ChromaDB`)
+  * **Smart Updates (SHA-256)** — skips unchanged files and cleanly replaces updated ones
+  * **Permission Filter (RBAC)** — blocks regular employees from retrieving confidential HR salary notes
 
 ---
 
-[← Back to Home](../README.md) | [← Part 4: Automated RAG Evaluation](../04-production-and-nextgen-rag/04-automated-rag-eval-pipeline.md)
+[← Back to Home](../README.md) | [← Take the 24-Question Quiz](../quiz/index.html)

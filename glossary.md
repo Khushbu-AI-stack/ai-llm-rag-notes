@@ -1,46 +1,46 @@
-# AI, LLM & RAG Glossary (Quick Cheat Sheet)
+# A–Z Glossary (Quick Cheat Sheet)
 
-> A fast A–Z reference of every important term you will encounter as an LLM / RAG Software Engineer.
+A simple, everyday-English reference for every AI, LLM, and RAG word used in this handbook.
 
-| Term | Plain-English Definition | Everyday Analogy |
+| Term | Simple Definition | Everyday Analogy |
 | :--- | :--- | :--- |
-| **Agentic RAG** | RAG where an LLM agent decides which DB/tool to search, grades retrieved chunks, and retries if results are weak. | A researcher who checks multiple books and double-checks answers |
-| **AI (Artificial Intelligence)** | Broad field of making machines perform smart tasks (vision, speech, decisions, text). | Transportation |
-| **AI Model** | A trained program made of learned numbers (weights) that maps inputs to predictions/outputs. | Any Vehicle |
-| **BM25** | Classic keyword-based ranking algorithm (great for exact IDs, codes, names). | Book index at the back |
-| **Chunking** | Splitting long documents into smaller, overlapping text pieces before indexing. | Slicing a book into index cards |
-| **Context Window** | Max tokens an LLM can process at once (prompt + retrieved chunks + output). | Working desk size / RAM |
-| **Cosine Similarity** | Math formula (`-1` to `1`) measuring how similar two embedding vectors are in meaning. | Measuring the angle between two arrows |
-| **CRAG (Corrective RAG)** | Self-correcting RAG pattern that grades retrieved chunks and rewrites/retries if relevance is low. | Checking if you opened the right chapter before answering |
-| **Docling / Layout Parser** | Structure-aware parser that turns messy PDFs, tables, and multi-column docs into clean Markdown. | Neatly retyping a messy scanned table |
-| **DPO (Direct Preference Optimization)** | Simpler alternative to RLHF that aligns models using `(chosen, rejected)` answer pairs. | Showing "good vs bad" examples |
-| **Embedding** | A vector (list of numbers) representing the semantic meaning of text. | GPS coordinates for meaning |
-| **Faithfulness** | Whether an LLM's answer stays 100% loyal to the retrieved context (no made-up facts). | Quoting only what's in the textbook |
-| **Fine-Tuning** | Updating an existing model's weights on a specialized dataset (SFT, LoRA, RLHF). | Studying for a closed-book exam |
-| **Golden Dataset** | Curated test set of `(Question, Expected Sources, Reference Answer)` used to measure RAG accuracy in CI/CD. | Answer key for automated grading |
-| **GPT** | OpenAI's family of LLMs (*Generative Pre-trained Transformer*). *(ChatGPT is the app!)* | Tesla Model 3 *(Uber is the app)* |
-| **GraphRAG** | Combining Knowledge Graphs (entities + relationships) with RAG to answer multi-hop and global questions. | Detective corkboard connecting clues with red string |
-| **Grounding** | Anchoring an LLM's answer in verified external source documents. | Showing your work with citations |
-| **Hallucination** | When an LLM confidently invents false or unsupported information. | Bluffing on an exam question |
-| **Hybrid Search** | Combining Keyword Search (BM25) + Vector Search (Embeddings) for higher retrieval accuracy. | Using both the table of contents and semantic intuition |
-| **Incremental Sync** | Updating/deleting only changed documents in a Vector DB using content hashes (avoiding full re-indexing). | Replacing only edited pages in a binder |
-| **LLM (Large Language Model)** | A Deep Learning AI model (Transformer) trained on huge text/code corpora to understand and generate language. | A Car (a specific type of vehicle) |
-| **Metadata Filtering** | Filtering vector search results by structured fields (`date`, `department`, `user_role`). | Searching only inside one shelf |
-| **MRR (Mean Reciprocal Rank)** | Retrieval metric measuring how high up (`1/rank`) the first correct chunk appears. | Bonus points for finding the answer on the first try |
-| **Parameters / Weights** | The billions of learned numbers inside a neural network that store its skills. | Synapses in a brain |
-| **Pre-training** | Stage 1 of LLM creation: next-token prediction on massive text corpora → creates a Base Model. | Reading the entire library |
-| **Prompt Augmentation** | Injecting retrieved context chunks + grounding rules alongside the user's question. | Handing open textbook pages to the student |
-| **RAG (Retrieval-Augmented Generation)** | Fetching relevant external docs at query time and feeding them to an LLM to answer accurately. | Open-book exam |
-| **RBAC (Role-Based Access Control)** | Enforcing user document permissions inside the Vector DB query filter before the LLM sees any text. | Security badge restricting which rooms you can enter |
-| **Recall@K** | % of queries where the ground-truth relevant document appears within the Top-K retrieved chunks. | Did the right page make it onto your desk? |
-| **Reranker** | A specialized model that re-scores Top-20 retrieved chunks to pick the sharpest Top 3–5. | A second careful proofreader |
-| **RLHF** | *Reinforcement Learning from Human Feedback* — aligning LLM outputs with human preferences. | Coaching with 👍 / 👎 feedback |
-| **Semantic Caching** | Caching previous `(query_embedding → answer)` pairs to answer near-identical questions instantly. | Reusing a sticky note for a FAQ |
-| **SFT** | *Supervised Fine-Tuning* — training a model on curated `(input, ideal_output)` pairs. | Practicing with an answer key |
-| **Temperature** | Controls output randomness (`0.0` = factual/deterministic; `0.8+` = creative). | Creativity dial |
-| **Token** | Sub-word piece processed by an LLM (`1 token ≈ 3/4 word`). | Syllables / Lego bricks of text |
-| **Vector Database** | Database optimized to store embeddings and run fast similarity search (FAISS, Chroma, pgvector, Qdrant). | Semantic library catalog |
+| **Agentic RAG** | RAG where an AI agent picks the right source (docs, SQL, or API), checks if the search results are good, and tries again if they aren't. | A careful researcher who checks multiple books and double-checks answers |
+| **AI (Artificial Intelligence)** | Broad field of making computers do smart tasks (reading text, spotting fraud, recognizing faces). | Transportation |
+| **AI Model** | A trained program made of learned numbers (weights) that turns inputs into predictions or answers. | Any Vehicle |
+| **BM25** | Exact-word search scoring (great for error codes like `ERR_4092`, IDs, and product names). | The index at the back of a book |
+| **Chunking** | Cutting long files into smaller overlapping paragraphs before saving them for search. | Turning a textbook into index cards |
+| **Context Window** | The maximum amount of text an AI can look at in a single conversation turn. | The size of your working desk |
+| **Cosine Similarity** | A score from `-1` to `1` showing how close two pieces of text are in meaning. | Checking how closely two arrows point in the same direction |
+| **CRAG (Corrective RAG)** | A self-checking RAG loop that grades retrieved paragraphs and rewrites the search if they look off-topic. | Checking if you opened the right chapter before writing your answer |
+| **Docling / Layout Parser** | A smart document reader that turns messy PDFs, columns, and tables into clean structured text. | Neatly retyping a messy scanned table |
+| **DPO** | A simpler alternative to RLHF that teaches an AI using pairs of `(Better Answer vs. Worse Answer)`. | Showing side-by-side good vs. bad examples |
+| **Embedding** | A list of numbers representing the *meaning* of a piece of text. | GPS coordinates for meaning |
+| **Faithfulness** | Whether every claim in the AI's reply is truly backed by the retrieved notes (zero made-up facts). | Writing only what is actually in the open textbook |
+| **Fine-Tuning** | Updating an AI's internal memory (weights) with your own training examples. | Studying for a closed-book exam |
+| **Golden Test Set** | A saved list of test questions, expected source files, and unanswerable traps used to score RAG automatically. | The teacher's answer key |
+| **GPT** | OpenAI's family of language models. *(ChatGPT is the app built around GPT!)* | Tesla Model 3 *(Uber is the app)* |
+| **GraphRAG** | Combining a map of connected facts (Knowledge Graph) with RAG to answer multi-step and big-picture questions. | A detective board linking clues with red string |
+| **Grounding** | Tying an AI's reply strictly to real source documents instead of letting it guess. | Showing your work with page numbers |
+| **Hallucination** | When an AI sounds completely confident while making up a false fact. | Bluffing on an exam question |
+| **Hybrid Search** | Combining exact-word search (BM25) + meaning search (Vectors) for higher accuracy. | Using both exact Ctrl+F and searching by meaning |
+| **Incremental Sync** | Updating or deleting only files that changed (using file fingerprints) instead of re-indexing everything. | Swapping only edited pages in a binder |
+| **LLM (Large Language Model)** | An AI trained on huge amounts of text and code to understand and write human language. | A Car (one specific kind of vehicle) |
+| **Metadata Filtering** | Filtering search results by tags like `department`, `year`, or `user_role` before picking top matches. | Searching only inside one labeled shelf |
+| **MRR (Mean Reciprocal Rank)** | A search score rewarding how high up the first right file appears (`1.0` = #1, `0.5` = #2). | Extra credit for finding the right page on the very first try |
+| **Parameters / Weights** | The billions of learned numbers inside an AI that store its knowledge and skills. | Connections in a brain |
+| **Pre-training** | Stage 1 of building an AI: reading billions of pages to learn language patterns. | Reading every book in the library |
+| **Prompt Augmentation** | Putting the retrieved notes + strict "don't guess" rules right next to the user's question. | Handing the open textbook pages to the student |
+| **RAG** | *Retrieval-Augmented Generation* — searching your live files first and handing the matching notes to the AI before it answers. | An open-book exam |
+| **RBAC (Permissions)** | Restricting search results based on who is logged in so private docs never leak. | A security badge controlling which rooms you can enter |
+| **Recall@K** | How often the right document shows up inside the Top K retrieved results. | Did the right page make it onto your desk? |
+| **Reranker** | A second, more careful checker that re-orders the Top 20 search matches to keep the sharpest Top 3–5. | A careful proofreader picking the best references |
+| **RLHF** | *Reinforcement Learning from Human Feedback* — improving an AI using human thumbs-up / thumbs-down preferences. | Coaching with human feedback |
+| **Semantic Cache** | Saving answers to common questions so near-identical future questions return almost instantly. | Keeping a sticky note for frequently asked questions |
+| **SFT** | *Supervised Fine-Tuning* — training an AI on clean `(Question → Good Answer)` examples. | Practicing with a solved workbook |
+| **Temperature** | A creativity dial (`0.0` = strictly factual; `0.8+` = more creative/varied). | A creativity slider |
+| **Token** | A small word piece processed by an AI (`1 token ≈ 3/4 of a word`). | Syllables or Lego bricks of text |
+| **Vector Database** | A search database built to store meaning coordinates (embeddings) and find close matches fast. | A meaning-sorted library catalog |
 
 ---
 
-[← Back to Home](./README.md)
+[← Back to Home](./README.md) | [Take the 24-Question Quiz →](./quiz/index.html)

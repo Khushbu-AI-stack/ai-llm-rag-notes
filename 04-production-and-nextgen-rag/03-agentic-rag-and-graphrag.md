@@ -1,6 +1,6 @@
-# Chapter 3: Next-Gen RAG — Agentic RAG & GraphRAG
+# Chapter 3: Next-Level RAG — Agentic RAG & GraphRAG
 
-> **Goal:** Learn what comes **after** standard RAG — when single-shot vector search isn't enough, and how **Agentic RAG** and **GraphRAG** solve complex multi-source and multi-hop questions.
+Regular RAG searches your documents **once** and writes an answer. That handles most questions well — but what if a question needs a live database count, a second search attempt, or clues connected across 3 separate files? That is where **Agentic RAG** and **GraphRAG** come in.
 
 ---
 
@@ -9,12 +9,12 @@
 <table>
   <tr>
     <td width="46%" valign="top">
-      <h3>Going Beyond One-Shot Vector Search</h3>
+      <h3>Going Beyond One Quick Search</h3>
       <ul>
-        <li><strong>Agentic RAG (Smart Router + Retry Loop):</strong> Instead of blindly running vector search once, an <strong>LLM Agent</strong> decides <em>which</em> source to query (Vector DB, SQL DB, Web/API), <strong>grades</strong> the retrieved chunks, and <strong>rewrites + retries</strong> if the first results were weak!</li>
-        <li><strong>GraphRAG (Knowledge Graph + Multi-Hop):</strong> Extracts entities and relationships (<code>Project Phoenix → owned by → Platform Team</code>) into a graph so it can answer <strong>multi-hop</strong> and <strong>big-picture</strong> questions across hundreds of documents.</li>
+        <li><strong>Agentic RAG (The Careful Researcher):</strong> Instead of blindly searching once, an AI agent picks the right tool (Documents, SQL database, or live API), <strong>checks</strong> whether the first search results actually answer the question, and <strong>rewrites + searches again</strong> if they don't.</li>
+        <li><strong>GraphRAG (Connecting the Dots):</strong> Maps out how people, projects, and systems connect across files (<code>Incident #402 → Postgres DB → Project Phoenix → Platform Team</code>) so it can answer multi-step and big-picture questions.</li>
       </ul>
-      <p><strong>Rule of Thumb:</strong> Always start with clean Hybrid + Reranked RAG first. Upgrade to Agentic RAG or GraphRAG only when your evaluation shows single-shot retrieval can't answer the query!</p>
+      <p><strong>Practical advice:</strong> Always start with clean Hybrid + Reranked RAG first. Upgrade to Agentic RAG or GraphRAG only when real test cases show single-step search isn't enough.</p>
     </td>
     <td width="54%" valign="middle">
       <img src="../assets/images/10-agentic-rag-and-graphrag.jpg" alt="Next-Gen RAG: Agentic RAG vs GraphRAG" width="100%" />
@@ -24,48 +24,48 @@
 
 ---
 
-## 2. Agentic RAG Patterns Explained Simply
+## 2. Two Everyday Agentic RAG Patterns
 
-### Pattern A: Multi-Source Routing (Unstructured Docs + Structured SQL)
-Vector search is terrible at math/aggregations like *"What was our total revenue in Q3 2026?"* — SQL is built for that!
-An **Agentic Router** inspects the question and calls the right tool:
-* `"What is our refund policy?"` → Calls **Vector DB Tool** (unstructured PDFs)
-* `"How many refunds did we issue in November?"` → Calls **Text-to-SQL Tool** (Postgres analytics DB)
-* `"What is today's USD to EUR exchange rate?"` → Calls **External API Tool**
+### Pattern A: Picking the Right Tool (Documents vs. SQL vs. Live API)
+Document search is terrible at counting rows or adding up numbers like *"How many refunds did we issue in November?"* — a SQL database is built for that!
+An **Agentic Router** reads the question and sends it to the right place:
+* *"What is our refund policy?"* → Searches **PDF / Handbook** (Vector DB)
+* *"How many refunds did we issue in November?"* → Queries **Sales Database** (SQL)
+* *"What is today's USD to EUR exchange rate?"* → Calls a **Live API**
 
-### Pattern B: Self-Correcting RAG (CRAG / Self-RAG)
-Standard RAG fails silently if the retrieved chunks are off-topic. Agentic RAG adds a **self-check loop**:
-1. Retrieve Top-K chunks.
-2. Fast grading step: *"Do these chunks actually answer the question?"*
-3. If **NO** → Rewrite the query (or switch search tool) and retry (up to 2 times).
-4. If **YES** → Synthesize grounded answer + citations.
+### Pattern B: Self-Checking & Retrying (Corrective RAG)
+Regular RAG quietly fails if the first search pulls off-topic paragraphs. Agentic RAG adds a quick self-check:
+1. Search and grab the top paragraphs.
+2. Ask a quick check: *"Do these paragraphs actually answer the user's question?"*
+3. If **NO** → Rewrite the search query (or try another source) and search again (up to 2 retries).
+4. If **YES** → Write the final cited answer.
 
 ---
 
-## 3. When Vector Search Fails — And GraphRAG Shines
+## 3. When Regular Search Falls Short — And GraphRAG Helps
 
-Vector search excels at **"find the paragraph that talks about X"**, but struggles with two question types:
+Regular vector search is awesome for **"find the paragraph about X"**, but struggles with two tricky cases:
 
-1. **Multi-Hop Questions** (connecting clues across 3 separate files):
-   * Doc 1: *"Incident #402 was caused by Postgres DB."*
-   * Doc 2: *"Project Phoenix runs on Postgres DB."*
-   * Doc 3: *"Project Phoenix is owned by the Platform Team."*
-   * **Question:** *"Which team is impacted by Incident #402?"*
-   * Vector search looks for `"Incident #402"` + `"team"` and misses Doc 3! **GraphRAG** walks the graph edges: `Incident #402 → Postgres DB → Project Phoenix → Platform Team` ✅!
+1. **Multi-Step Clue Questions** (connecting facts across separate files):
+   * File 1: *"Incident #402 was caused by Postgres DB."*
+   * File 2: *"Project Phoenix runs on Postgres DB."*
+   * File 3: *"Project Phoenix is owned by the Platform Team."*
+   * **Question:** *"Which team is affected by Incident #402?"*
+   * Regular search looks for `"Incident #402"` + `"team"` and misses File 3 completely! **GraphRAG** follows the chain of links: `Incident #402 → Postgres DB → Project Phoenix → Platform Team` ✅!
 
-2. **Global / Big-Picture Summaries**:
-   * *"What are the top 5 recurring themes across all 1,000 customer support tickets this quarter?"*
-   * Top-5 chunks can only see 5 tickets! **GraphRAG** pre-builds community summaries over clusters of entities to answer global questions.
+2. **Big-Picture Summaries Across Thousands of Files**:
+   * *"What are the top 5 customer complaints across all 1,000 support tickets this quarter?"*
+   * Grabbing the top 5 paragraphs only shows 5 tickets! **GraphRAG** groups related topics ahead of time and builds high-level summaries so it can answer big-picture questions.
 
-> **Trade-off:** GraphRAG costs significantly more LLM tokens during offline indexing (extracting entities/triples) and adds graph DB complexity (Neo4j / Memgraph). Use it selectively where relationships truly matter!
+> **Trade-off:** Building a knowledge graph costs more AI tokens upfront and adds graph database complexity (like Neo4j). Only use it when connecting relationships across documents genuinely matters.
 
 ---
 
 ## 4. Quick Self-Check
 
-1. A user asks *"How many enterprise orders were refunded last month?"* Should you answer that with Vector Search or an Agentic Router calling SQL? *(Agentic Router → SQL tool! Vector search cannot reliably count/sum database rows.)*
-2. Why does standard vector search struggle with multi-hop questions? *(Because the connecting bridge facts live in different documents that don't share words with the original query.)*
+1. Someone asks *"How many enterprise orders were refunded last month?"* Should you use document search or an Agentic Router calling SQL? *(Agentic Router → SQL! Document search cannot reliably count database rows.)*
+2. Why does regular vector search miss multi-step questions? *(Because the connecting clues live in separate files that don't share words with the original question.)*
 
 ---
 
-[← Previous: Chapter 2 — Production Ops, Sync & Security](./02-production-ops-sync-security.md) | [Home](../README.md) | [Next: Chapter 4 — Automated RAG Evaluation Pipeline →](./04-automated-rag-eval-pipeline.md)
+[← Previous: Chapter 2 — Keeping Files Fresh, Private & Fast](./02-production-ops-sync-security.md) | [Home](../README.md) | [Next: Chapter 4 — Automatic RAG Testing →](./04-automated-rag-eval-pipeline.md)

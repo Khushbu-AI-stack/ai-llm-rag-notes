@@ -1,21 +1,21 @@
-# Chapter 4: Automated RAG Evaluation Pipeline (CI/CD for RAG)
+# Chapter 4: Testing RAG Automatically Before Shipping
 
-> **Goal:** Bring the exact **scientific accuracy evaluation** mindset you use in SFT/ML training to RAG — build a **Golden Test Set**, score Retrieval & Generation automatically, and gate every change before shipping.
+How do you know if changing your chunk size or switching models actually made your RAG app *better* — or accidentally broke something? Instead of guessing by hand, teams build a repeatable **Test Set** and an **Automatic Scorecard**.
 
 ---
 
-## 1. CI/CD Evaluation Workflow for RAG (Side-by-Side)
+## 1. Automatic Testing Workflow (Side-by-Side)
 
 <table>
   <tr>
     <td width="46%" valign="top">
       <h3>Never Tune RAG by "Vibes"</h3>
-      <p>Without automated evaluation, changing chunk size or switching embedding models is pure guesswork.</p>
+      <p>Trying 2 questions by hand isn't enough — one tweak can fix one question and quietly break ten others.</p>
       <ol>
-        <li><strong>Golden Test Dataset:</strong> Curate 50–100 real questions with <code>expected_sources</code>, <code>reference_answer</code>, and <em>unanswerable</em> edge cases.</li>
-        <li><strong>Run Experiments (v1 vs v2):</strong> Test one change at a time (e.g., Chunk 500 → 300, or adding a Reranker).</li>
-        <li><strong>Automated Scorer:</strong> Measure <strong>Retrieval</strong> (<code>Recall@K</code>, <code>MRR</code>) and <strong>Generation</strong> (<code>Faithfulness</code>, <code>Answer Relevance</code> via LLM-as-a-Judge / RAGAS).</li>
-        <li><strong>Quality Gate:</strong> Only deploy v2 if scores improve without regressions!</li>
+        <li><strong>Golden Test Set:</strong> Save 50–100 real questions along with the exact source file that contains each answer, plus tricky <em>unanswerable</em> questions.</li>
+        <li><strong>Compare Versions (v1 vs. v2):</strong> Change one setting at a time (like chunk size or adding reranking) and re-run the same test set.</li>
+        <li><strong>Automatic Scorecard:</strong> Score <strong>Search</strong> (did it find the right file?) and <strong>Writing</strong> (did it stay faithful and refuse to guess?).</li>
+        <li><strong>Release Gate:</strong> Only ship v2 if scores go up with no broken answers!</li>
       </ol>
     </td>
     <td width="54%" valign="middle">
@@ -26,12 +26,12 @@
 
 ---
 
-## 2. What a Golden RAG Evaluation Dataset Looks Like
+## 2. What a Golden Test Set Looks Like
 
-Keep a simple JSONL file in your repo (`eval_dataset.jsonl`) with **3 categories of questions**:
-1. **Direct factual questions** (answer clearly in 1 doc)
-2. **Hard / multi-part / exact-code questions** (e.g., `ERR_4092`, table values)
-3. **Unanswerable / out-of-scope questions** (verifies the bot safely says *"I don't know"* instead of hallucinating!)
+Keep a clean JSON file in your project with **3 kinds of test questions**:
+1. **Simple direct questions** (answer clearly sits in one file)
+2. **Tricky exact-detail questions** (like error code `ERR_4092` or numbers from a table)
+3. **Unanswerable trap questions** (proves the AI honestly says *"I don't know"* instead of making things up!)
 
 ```json
 [
@@ -52,34 +52,34 @@ Keep a simple JSONL file in your repo (`eval_dataset.jsonl`) with **3 categories
 
 ---
 
-## 3. Essential Metrics Cheat Sheet
+## 3. Five Key Scores Explained Simply
 
-| Layer | Metric | Formula / Meaning | Target |
+| Part Tested | Score Name | What It Actually Measures | Healthy Goal |
 | :--- | :--- | :--- | :---: |
-| **Retrieval** | **Recall@K** | % of test queries where the right source appears in Top-K | `> 90%` |
-| **Retrieval** | **MRR** *(Mean Reciprocal Rank)* | Average of `1 / rank_of_first_correct_doc` (`1.0` = always #1, `0.5` = #2) | `> 0.80` |
-| **Generation** | **Faithfulness** | % of claims in the answer supported strictly by `<context>` (no hallucination) | `> 95%` |
-| **Generation** | **Answer Relevance** | Did the LLM directly answer what the user asked? | `> 90%` |
-| **Safety** | **Refusal Accuracy** | % of unanswerable queries where the LLM correctly refused to guess | `> 95%` |
+| **Search** | **Recall@K** | Out of all test questions, how often did the right file appear in the Top K results? | `> 90%` |
+| **Search** | **MRR** *(Mean Reciprocal Rank)* | How high up did the right file land? (`1.0` = ranked #1, `0.5` = ranked #2) | `> 0.80` |
+| **Writing** | **Faithfulness** | Are all facts in the reply truly supported by the retrieved notes (zero hallucination)? | `> 95%` |
+| **Writing** | **Answer Relevance** | Did the AI directly answer what the user actually asked? | `> 90%` |
+| **Safety** | **Refusal Accuracy** | On unanswerable trap questions, did the AI safely refuse instead of guessing? | `> 95%` |
 
 ---
 
-## 4. Popular Open-Source RAG Evaluation Frameworks
+## 4. Popular Tools for RAG Testing
 
-* **Custom Python Eval Script** *(Start here!)* — Fast, transparent, zero magic. Try our runnable [`evaluate_rag.py`](../03-hands-on-code/evaluate_rag.py) right now!
-* **RAGAS** — Industry-standard library for Context Precision, Context Recall, Faithfulness, and Answer Relevancy.
-* **DeepEval / TruLens / Promptfoo** — Great for integrating LLM-as-a-Judge tests directly into GitHub Actions CI/CD.
+* **A Simple Python Script** *(Best place to start!)* — Easy to read, zero hidden magic. Try our runnable [`evaluate_rag.py`](../03-hands-on-code/evaluate_rag.py) right now!
+* **RAGAS** — Popular open-source library built specifically for RAG retrieval and faithfulness scores.
+* **DeepEval / TruLens / Promptfoo** — Handy for running automated AI checks on every GitHub pull request.
 
 ---
 
-## 5. Run the Automated Evaluator in This Repo!
+## 5. Run the Automated Scorecard Right Now!
 
 ```bash
 python3 03-hands-on-code/evaluate_rag.py
 ```
 
-It runs a full Golden Test Set against our RAG pipeline and prints **Recall@K**, **MRR**, **Refusal Accuracy**, and a **PASS/FAIL quality gate**!
+It runs all 7 test cases (5 answerable + 2 unanswerable traps) and prints **Recall@2**, **MRR**, **Keyword Grounding**, **Refusal Accuracy**, and a **PASS / FAIL** result!
 
 ---
 
-[← Previous: Chapter 3 — Agentic RAG & GraphRAG](./03-agentic-rag-and-graphrag.md) | [Home](../README.md) | [Next: Hands-On Code & Real ChromaDB RAG →](../03-hands-on-code/README.md)
+[← Previous: Chapter 3 — Agentic RAG & GraphRAG](./03-agentic-rag-and-graphrag.md) | [Home](../README.md) | [Next: Try the Python Code →](../03-hands-on-code/README.md)

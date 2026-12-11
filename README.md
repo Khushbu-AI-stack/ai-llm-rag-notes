@@ -1,28 +1,29 @@
-# AI, LLM & RAG Notes — Visual Guide From Scratch
+# AI, LLM & RAG — A Visual Guide Anyone Can Understand
 
-> **New to AI or non-technical?** Start with the **[5-Minute Zero-Jargon Story (No Math, No Code) →](./00-start-here-plain-english.md)** first, then come back here for the visual diagrams and Python code!
->
-> **Test your knowledge anytime (24 Questions):** Open **[quiz/index.html](./quiz/index.html)** in your browser (zero install, instant plain-English explanations & mastery breakdown) or run `python3 quiz/quiz_cli.py` in your terminal!
->
-> **Learn smoothly without clicking back and forth:** Every concept below pairs its **plain-English notes & examples** right beside its **visual diagram**.
+Welcome! This guide explains **AI, LLMs, and RAG** from scratch using simple language, real-life examples, side-by-side diagrams, and runnable Python code.
+
+> **Quick Links:**
+> - **New to AI?** Read the **[5-Minute Story Overview →](./00-start-here-plain-english.md)**
+> - **Test yourself (24 Questions):** Open **[quiz/index.html](./quiz/index.html)** in your browser or run `python3 quiz/quiz_cli.py`
+> - **Quick definitions:** Check the **[A–Z Glossary](./glossary.md)**
 
 ---
 
-## Part 1: AI & LLM Foundations
+## Part 1: AI & LLM Basics
 
-### 1. AI Model vs. LLM vs. GPT vs. ChatGPT
+### 1. AI vs. LLM vs. GPT vs. ChatGPT
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>Is GPT an LLM or an AI Model? Both!</strong></p>
+      <p><strong>Is GPT an LLM or an AI? It's both!</strong></p>
       <ul>
-        <li><strong>AI Model (Vehicle):</strong> Any trained brain (fraud detector, spam filter, vision model, chatbot).</li>
-        <li><strong>ML &amp; Deep Learning (Motor Vehicle):</strong> Learning patterns from data via neural networks.</li>
-        <li><strong>LLM (Car):</strong> A <em>specific type</em> of AI model built for text &amp; code.</li>
-        <li><strong>GPT-4 (Tesla Model 3):</strong> OpenAI's LLM brand (others: Claude, Gemini, Llama).</li>
-        <li><strong>ChatGPT (Uber App):</strong> The user-facing app built around GPT.</li>
+        <li><strong>AI (Any Vehicle):</strong> Any smart computer program — spam filters, Face ID, fraud alerts, or chatbots.</li>
+        <li><strong>Machine Learning &amp; Deep Learning (Engine):</strong> Programs that learn patterns from examples instead of fixed manual rules.</li>
+        <li><strong>LLM (Car):</strong> A type of AI specifically built to read and write text and code.</li>
+        <li><strong>GPT-4 (Tesla Model 3):</strong> OpenAI's brand of LLM. Other brands include Claude, Gemini, and Llama.</li>
+        <li><strong>ChatGPT (Uber App):</strong> The website/app where you actually chat with GPT.</li>
       </ul>
-      <p><a href="./01-foundations/01-ai-vs-llm-vs-gpt.md">Deep dive, examples &amp; quiz →</a></p>
+      <p><a href="./01-foundations/01-ai-vs-llm-vs-gpt.md">Read Chapter 1 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/01-ai-llm-gpt-hierarchy.jpg" alt="AI Model vs LLM vs GPT vs ChatGPT" width="100%" />
@@ -32,18 +33,18 @@
 
 ---
 
-### 2. How LLMs Are Trained (Pre-training → SFT → RLHF)
+### 2. How an LLM Learns (3 Simple Stages)
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>The 3-Stage Lifecycle That Builds an LLM:</strong></p>
+      <p><strong>How a raw program becomes a helpful assistant:</strong></p>
       <ol>
-        <li><strong>Pre-training → Base Model:</strong> Reads huge text/code corpora to predict the next token.</li>
-        <li><strong>SFT (Supervised Fine-Tuning) → Instruct Model:</strong> Trains on curated <code>(Question → Ideal Answer)</code> datasets and checks accuracy.</li>
-        <li><strong>RLHF / DPO (Alignment) → Chat-Ready LLM:</strong> Learns from human preference rankings (👍 / 👎) to be helpful &amp; safe.</li>
+        <li><strong>Pre-training (Reading the Library):</strong> Reads billions of pages of text and code to learn how language works by predicting the next word.</li>
+        <li><strong>SFT — Supervised Fine-Tuning (Practicing With Good Examples):</strong> Learns from curated <code>Question → Good Answer</code> pairs so it follows instructions cleanly.</li>
+        <li><strong>RLHF (Learning From Feedback):</strong> Humans rate which answers are better and safer (👍 vs. 👎) so the AI becomes polite, accurate, and trustworthy.</li>
       </ol>
-      <p><strong>Important:</strong> All 3 stages <strong>change the model's weights</strong> (needs datasets &amp; GPUs).</p>
-      <p><a href="./01-foundations/02-how-llms-work-and-training.md">Tokens, context window, temperature &amp; quiz →</a></p>
+      <p><strong>Key point:</strong> All 3 stages change the AI's internal memory (its <em>weights</em>), which takes large datasets and heavy computers.</p>
+      <p><a href="./01-foundations/02-how-llms-work-and-training.md">Read Chapter 2 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/02-llm-training-lifecycle.jpg" alt="How an LLM is Trained: Pre-training, SFT and RLHF" width="100%" />
@@ -53,17 +54,17 @@
 
 ---
 
-### 3. Fine-Tuning (SFT / RLHF) vs. RAG
+### 3. Fine-Tuning vs. RAG (Closed-Book vs. Open-Book Exam)
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>Closed-Book Exam vs. Open-Book Exam:</strong></p>
+      <p><strong>How do you teach an AI about your company's private files?</strong></p>
       <ul>
-        <li><strong>Fine-Tuning (Closed-Book):</strong> Answers only from memory baked into weights. Best for <strong>HOW</strong> to behave (tone, format, style). Slow to update facts.</li>
-        <li><strong>RAG (Open-Book):</strong> Keeps weights frozen. Searches your live docs first, passes the exact snippet to the LLM, and cites sources. Best for <strong>WHAT</strong> to know (live &amp; private facts).</li>
+        <li><strong>Fine-Tuning (Closed-Book Exam):</strong> The AI memorizes facts into its brain ahead of time. Great for teaching <strong>HOW</strong> to talk (tone, style, format), but slow to update when facts change.</li>
+        <li><strong>RAG (Open-Book Exam):</strong> The AI's brain stays unchanged. Every time you ask a question, your app looks up the exact page in your live files, hands it to the AI, and asks it to cite the source. Great for <strong>WHAT</strong> to know (live and private facts).</li>
       </ul>
-      <p><strong>Production tip:</strong> Combine <strong>SFT/RLHF + RAG</strong> for both great behavior and live accuracy!</p>
-      <p><a href="./01-foundations/03-finetuning-vs-rag.md">Full comparison table &amp; decision flowchart →</a></p>
+      <p><strong>In real apps:</strong> Teams often use <strong>both</strong> — Fine-Tuning for style and RAG for up-to-date facts.</p>
+      <p><a href="./01-foundations/03-finetuning-vs-rag.md">Read Chapter 3 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/03-finetuning-vs-rag.jpg" alt="Fine-Tuning vs RAG: Closed-Book vs Open-Book Exam" width="100%" />
@@ -73,19 +74,19 @@
 
 ---
 
-## Part 2: RAG From Scratch
+## Part 2: How RAG Works Step by Step
 
-### 4. End-to-End RAG Architecture
+### 4. The Big Picture of RAG
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>Every RAG system has 2 separate pipelines:</strong></p>
+      <p><strong>Every RAG app has two simple steps:</strong></p>
       <ul>
-        <li><strong>Phase 1 — Ingestion (Offline):</strong> Load Docs → Chunk → Embedding Model → Store in Vector DB.</li>
-        <li><strong>Phase 2 — Query (Online):</strong> Embed User Question → Similarity Search finds Top-K chunks → Augmented Prompt → LLM → Grounded Answer + Citations.</li>
+        <li><strong>Step 1 — Prepare Your Files (Done Once Offline):</strong> Split long PDFs into small pieces, turn each piece into searchable meaning-numbers, and save them in a search database.</li>
+        <li><strong>Step 2 — Answer a Question (Happens Live):</strong> Turn the user's question into meaning-numbers, grab the top matching pieces, hand them to the AI, and get an answer with sources.</li>
       </ul>
-      <p><strong>Golden Rule:</strong> Use the <strong>exact same Embedding Model</strong> in Phase 1 and Phase 2.</p>
-      <p><a href="./02-rag-from-scratch/01-rag-architecture.md">Step-by-step refund policy walkthrough →</a></p>
+      <p><strong>Golden Rule:</strong> Use the <strong>exact same</strong> meaning-converter (embedding model) in both Step 1 and Step 2.</p>
+      <p><a href="./02-rag-from-scratch/01-rag-architecture.md">Read Chapter 1 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/04-rag-architecture.jpg" alt="End-to-End RAG Architecture" width="100%" />
@@ -95,17 +96,17 @@
 
 ---
 
-### 5. Chunking, Embeddings & Vector Search
+### 5. Cutting Documents & Searching by Meaning
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>How RAG Searches by Meaning (Not Just Exact Words):</strong></p>
+      <p><strong>How RAG finds the right paragraph even when you use different words:</strong></p>
       <ol>
-        <li><strong>Chunking with Overlap:</strong> Split docs into 400–800 token chunks with 10–20% overlap so context isn't cut in half.</li>
-        <li><strong>Embeddings:</strong> Convert text into vectors like <code>[0.82, -0.14, 0.55, ...]</code> capturing semantic meaning.</li>
-        <li><strong>Vector Search (Cosine Similarity):</strong> Matches <em>"How to get a refund?"</em> with <em>"Return money"</em> (0.94) while ignoring <em>"Office Wi-Fi"</em>.</li>
+        <li><strong>Chunking (Index Cards):</strong> Cut long files into small paragraphs with a little overlap at the edges so no sentence gets chopped in half.</li>
+        <li><strong>Embeddings (Meaning Coordinates):</strong> Turn each paragraph into a list of numbers that represents its <em>meaning</em>.</li>
+        <li><strong>Vector Search:</strong> Finds paragraphs with similar meaning — so <em>"How do I get my money back?"</em> still finds a paragraph about <em>"14-day refund policy"</em> while ignoring <em>"Office Wi-Fi"</em>.</li>
       </ol>
-      <p><a href="./02-rag-from-scratch/02-chunking-embeddings-vector-db.md">Chunking strategies, math &amp; Vector DB guide →</a></p>
+      <p><a href="./02-rag-from-scratch/02-chunking-embeddings-vector-db.md">Read Chapter 2 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/05-chunking-embeddings-vectors.jpg" alt="How Chunking, Embeddings and Vector Search Work" width="100%" />
@@ -115,17 +116,17 @@
 
 ---
 
-### 6. Prompt Augmentation & Grounding
+### 6. Stopping the AI From Making Things Up (Grounding)
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>Stopping Hallucinations Before They Happen:</strong></p>
+      <p><strong>Once we find the best 3–5 paragraphs, we send the AI three clear parts:</strong></p>
       <ul>
-        <li><strong>1. System Rules:</strong> Answer <em>only</em> from <code>&lt;context&gt;</code>, cite sources, and say <em>"I don't know"</em> if missing.</li>
-        <li><strong>2. Retrieved <code>&lt;context&gt;</code> Chunks:</strong> Exact Top-K snippets + metadata from your Vector DB.</li>
-        <li><strong>3. User Question + <code>temperature=0.0</code>:</strong> Produces a factual, cited response with zero guessing.</li>
+        <li><strong>1. Strict Rules:</strong> Answer <em>only</em> from the provided notes, cite the file name, and say <em>"I don't know"</em> if the answer isn't there.</li>
+        <li><strong>2. The Matching Notes:</strong> The exact paragraphs found in your files.</li>
+        <li><strong>3. The User's Question:</strong> Sent with creativity turned down (<code>temperature = 0</code>) so the AI sticks strictly to the facts.</li>
       </ul>
-      <p><a href="./02-rag-from-scratch/03-retrieval-augmentation-generation.md">Production prompt template &amp; Top-K tips →</a></p>
+      <p><a href="./02-rag-from-scratch/03-retrieval-augmentation-generation.md">Read Chapter 3 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/07-prompt-augmentation-grounding.jpg" alt="Prompt Augmentation and Grounding" width="100%" />
@@ -135,18 +136,18 @@
 
 ---
 
-### 7. Production RAG & Evaluation Triad
+### 7. Making RAG Accurate & Testing It
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>Upgrading Toy RAG to Production Accuracy:</strong></p>
+      <p><strong>Four upgrades that turn a basic demo into a reliable real-world app:</strong></p>
       <ul>
-        <li><strong>Query Rewriting:</strong> Clarifies vague multi-turn questions.</li>
-        <li><strong>Hybrid Search (BM25 + Vector):</strong> Matches exact IDs/codes <em>and</em> semantic meaning.</li>
-        <li><strong>Reranker (Cross-Encoder):</strong> Re-scores Top 20 → picks sharpest Top 3–5.</li>
-        <li><strong>RAG Evaluation Triad:</strong> Measure <em>Context Relevance</em>, <em>Faithfulness</em>, and <em>Answer Relevance</em> separately.</li>
+        <li><strong>Query Rewriting:</strong> Rewrites vague follow-up questions (<em>"What about laptops?"</em>) into clear full questions before searching.</li>
+        <li><strong>Hybrid Search:</strong> Searches by <strong>exact words</strong> (for IDs like <code>ERR_4092</code>) <em>and</em> by <strong>meaning</strong> at the same time.</li>
+        <li><strong>Reranking:</strong> Grabs the top 20 matches, then double-checks them carefully to keep only the sharpest 3–5.</li>
+        <li><strong>3-Part Quality Check:</strong> Check (1) Did we find the right notes? (2) Did the AI make anything up? (3) Did it actually answer the question?</li>
       </ul>
-      <p><a href="./02-rag-from-scratch/04-advanced-rag-and-evaluation.md">Metadata filtering &amp; debugging checklist →</a></p>
+      <p><a href="./02-rag-from-scratch/04-advanced-rag-and-evaluation.md">Read Chapter 4 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/06-advanced-rag-and-eval.jpg" alt="Production RAG: Improving Accuracy and Evaluation" width="100%" />
@@ -156,18 +157,18 @@
 
 ---
 
-## Part 3: Production & Next-Gen RAG (Complete 100% Mastery)
+## Part 3: Real-World Production RAG
 
-### 8. Real-World Document Parsing (PDFs, Tables, OCR & Charts)
+### 8. Handling Messy PDFs, Tables & Charts
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>50% of real RAG bugs happen BEFORE chunking!</strong></p>
+      <p><strong>Half of real RAG mistakes happen before search even begins!</strong></p>
       <ul>
-        <li><strong>Naive PDF dump:</strong> Scrambles 2-column pages &amp; breaks tables into unreadable gibberish.</li>
-        <li><strong>Structure-aware parsing:</strong> Tools like <code>Docling</code>, <code>PyMuPDF</code>, and <strong>Vision LLMs</strong> preserve Markdown tables, headings, chart captions, and page metadata.</li>
+        <li><strong>Basic text copy-paste:</strong> Scrambles 2-column PDFs and mashes tables into unreadable lines, causing wrong numbers.</li>
+        <li><strong>Smart document readers:</strong> Tools like <code>Docling</code>, <code>PyMuPDF</code>, and image-reading AIs keep headings, tables, chart descriptions, and page numbers clean.</li>
       </ul>
-      <p><a href="./04-production-and-nextgen-rag/01-document-parsing-pdfs-tables.md">Parsing guide &amp; tool comparison →</a></p>
+      <p><a href="./04-production-and-nextgen-rag/01-document-parsing-pdfs-tables.md">Read Chapter 1 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/08-messy-document-parsing.jpg" alt="Document Parsing: Why Messy PDFs Break RAG" width="100%" />
@@ -177,17 +178,17 @@
 
 ---
 
-### 9. Production RAG Ops — Sync, Security (RBAC) & Speed
+### 9. Keeping Files Fresh, Private & Fast
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>Engineering RAG Safely at Scale:</strong></p>
+      <p><strong>Running RAG safely for a real company:</strong></p>
       <ul>
-        <li><strong>Incremental Sync:</strong> Track SHA-256 content hashes — delete stale chunks and re-embed <em>only</em> changed files.</li>
-        <li><strong>Security &amp; RBAC:</strong> Enforce user permissions inside the <strong>Vector DB filter</strong>, redact PII, and defend against Indirect Prompt Injection.</li>
-        <li><strong>Speed &amp; Cost:</strong> Add Semantic Caching, token streaming, and context compression.</li>
+        <li><strong>Smart Updates:</strong> Check each file's fingerprint so you delete old paragraphs and re-read <em>only</em> files that changed.</li>
+        <li><strong>Privacy &amp; Safety:</strong> Filter search by user permissions so private files (like HR salaries) never appear for unauthorized users, hide sensitive personal info, and block hidden prompt tricks inside PDFs.</li>
+        <li><strong>Speed &amp; Lower Cost:</strong> Cache common answers and stream replies word-by-word.</li>
       </ul>
-      <p><a href="./04-production-and-nextgen-rag/02-production-ops-sync-security.md">Sync patterns, RBAC code &amp; caching tips →</a></p>
+      <p><a href="./04-production-and-nextgen-rag/02-production-ops-sync-security.md">Read Chapter 2 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/09-production-rag-ops-security.jpg" alt="Production RAG: Sync, Security and Speed" width="100%" />
@@ -197,16 +198,16 @@
 
 ---
 
-### 10. Next-Gen RAG — Agentic RAG & GraphRAG
+### 10. Next-Level RAG: Agentic RAG & GraphRAG
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>When Single-Shot Vector Search Isn't Enough:</strong></p>
+      <p><strong>When one quick search isn't enough:</strong></p>
       <ul>
-        <li><strong>Agentic RAG:</strong> An LLM router chooses between Vector DB, SQL DB, or APIs, <em>grades</em> retrieved chunks, and rewrites &amp; retries if results are weak.</li>
-        <li><strong>GraphRAG:</strong> Connects entities across files (<code>Incident #402 → Postgres DB → Project Phoenix → Platform Team</code>) to answer multi-hop &amp; big-picture questions.</li>
+        <li><strong>Agentic RAG (Smart Researcher):</strong> The AI chooses the right tool (Documents, SQL database, or live API), checks if the first search results are good, and tries a better search if they aren't.</li>
+        <li><strong>GraphRAG (Connecting the Dots):</strong> Maps how people, projects, and systems connect across many files so it can answer multi-step and big-picture questions.</li>
       </ul>
-      <p><a href="./04-production-and-nextgen-rag/03-agentic-rag-and-graphrag.md">Agentic routing, CRAG &amp; GraphRAG guide →</a></p>
+      <p><a href="./04-production-and-nextgen-rag/03-agentic-rag-and-graphrag.md">Read Chapter 3 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/10-agentic-rag-and-graphrag.jpg" alt="Next-Gen RAG: Agentic RAG vs GraphRAG" width="100%" />
@@ -216,17 +217,17 @@
 
 ---
 
-### 11. Automated RAG Evaluation Pipeline (CI/CD for RAG)
+### 11. Automatic Testing Before Every Release
 <table>
   <tr>
     <td width="46%" valign="top">
-      <p><strong>Measure Every Change Like ML Model Accuracy:</strong></p>
+      <p><strong>Never guess whether an update made your AI better or worse:</strong></p>
       <ol>
-        <li><strong>Golden Test Set:</strong> 50–100 curated questions + expected sources + unanswerable cases.</li>
-        <li><strong>Automated Scorer:</strong> Tracks <code>Recall@K</code>, <code>MRR</code>, <code>Faithfulness</code>, and <code>Refusal Accuracy</code>.</li>
-        <li><strong>CI/CD Quality Gate:</strong> Compare v1 vs v2 and block regressions before shipping!</li>
+        <li><strong>Test Set:</strong> Keep 50–100 real questions, their right source files, and tricky unanswerable questions.</li>
+        <li><strong>Auto Scorecard:</strong> Measure whether the right file was found, whether facts stayed accurate, and whether the AI refused to guess.</li>
+        <li><strong>Release Gate:</strong> Only ship changes when the score improves with no broken cases.</li>
       </ol>
-      <p><a href="./04-production-and-nextgen-rag/04-automated-rag-eval-pipeline.md">Eval dataset guide &amp; frameworks →</a></p>
+      <p><a href="./04-production-and-nextgen-rag/04-automated-rag-eval-pipeline.md">Read Chapter 4 →</a></p>
     </td>
     <td width="54%" valign="middle">
       <img src="./assets/images/11-rag-eval-cicd-pipeline.jpg" alt="Automated RAG Evaluation Pipeline (CI/CD for RAG)" width="100%" />
@@ -236,19 +237,19 @@
 
 ---
 
-## Part 4: Hands-On Code & Quick Reference
+## Part 4: Try the Code & Quiz Yourself
 
-* **1. Zero-Dependency RAG From Scratch:** [`03-hands-on-code/minimal_rag_from_scratch.py`](./03-hands-on-code/minimal_rag_from_scratch.py)
+* **Interactive Quiz (24 Questions):** Open [`quiz/index.html`](./quiz/index.html) in your browser or run:
+  ```bash
+  python3 quiz/quiz_cli.py
+  ```
+* **1. Minimal RAG From Scratch (No Installs Needed):** [`03-hands-on-code/minimal_rag_from_scratch.py`](./03-hands-on-code/minimal_rag_from_scratch.py)
   ```bash
   python3 03-hands-on-code/minimal_rag_from_scratch.py
   ```
-* **2. Automated RAG Evaluation Scorecard (CI/CD Gate):** [`03-hands-on-code/evaluate_rag.py`](./03-hands-on-code/evaluate_rag.py)
+* **2. Automated RAG Scorecard (No Installs Needed):** [`03-hands-on-code/evaluate_rag.py`](./03-hands-on-code/evaluate_rag.py)
   ```bash
   python3 03-hands-on-code/evaluate_rag.py
   ```
-* **3. Production Stack (ChromaDB + Neural Embeddings + Incremental Sync + RBAC):** [`03-hands-on-code/production_rag_chroma.py`](./03-hands-on-code/production_rag_chroma.py) ([Setup Guide](./03-hands-on-code/README.md))
-* **A–Z Glossary Cheat Sheet:** [`glossary.md`](./glossary.md)
-
----
-
-*Tip: View this `README.md` on GitHub or in VS Code Markdown Preview (`Cmd + Shift + V`) to read every note right alongside its visual diagram!*
+* **3. Real Production Example (ChromaDB + Permissions + Smart Updates):** [`03-hands-on-code/production_rag_chroma.py`](./03-hands-on-code/production_rag_chroma.py) ([Setup Guide](./03-hands-on-code/README.md))
+* **A–Z Quick Glossary:** [`glossary.md`](./glossary.md)

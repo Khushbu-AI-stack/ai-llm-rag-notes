@@ -1,6 +1,6 @@
-# Chapter 3: Fine-Tuning (SFT / RLHF) vs. RAG
+# Chapter 3: Fine-Tuning vs. RAG
 
-> **Goal:** Understand **why** you need RAG even when you already do SFT/RLHF—using the **Closed-Book vs. Open-Book Exam** comparison right next to the diagram.
+If you can already train an AI with your own examples (Fine-Tuning), why do so many companies still use **RAG**? The **Closed-Book vs. Open-Book Exam** makes the answer crystal clear.
 
 ---
 
@@ -10,16 +10,16 @@
   <tr>
     <td width="48%" valign="top">
       <h3>Fine-Tuning vs. RAG</h3>
-      <p>Imagine asking: <em>"What is our December 2026 refund policy?"</em></p>
+      <p>Imagine someone asks: <em>"What is our December 2026 refund policy?"</em></p>
       <ul>
-        <li><strong>Fine-Tuning (Closed-Book Exam):</strong> Knowledge is baked into weights during training. If policy changes from 30 days to 14 days today, the model guesses the old answer until you retrain!</li>
-        <li><strong>RAG (Open-Book Exam):</strong> Model weights stay frozen. At query time, your app <strong>searches your docs</strong>, grabs the exact snippet (<code>14-day refund</code>), and hands it to the LLM to answer with citations.</li>
+        <li><strong>Fine-Tuning (Closed-Book Exam):</strong> The AI memorizes facts during training. If your company changes its refund window from 30 days to 14 days today, the AI will keep saying "30 days" until you pay to retrain it!</li>
+        <li><strong>RAG (Open-Book Exam):</strong> The AI's brain stays untouched. When a question arrives, your app <strong>searches your live files</strong>, finds the exact paragraph (<code>14-day refund</code>), and hands it to the AI to answer with a source link.</li>
       </ul>
-      <p><strong>Simple Rule:</strong></p>
+      <p><strong>Easy Rule to Remember:</strong></p>
       <ul>
-        <li>Use <strong>Fine-Tuning</strong> to teach <strong>HOW</strong> to behave (style, tone, format).</li>
-        <li>Use <strong>RAG</strong> to give <strong>WHAT</strong> to know (live, private, verifiable facts).</li>
-        <li>In production, teams often <strong>combine both</strong>!</li>
+        <li>Use <strong>Fine-Tuning</strong> to teach <strong>HOW</strong> to behave (tone, style, format).</li>
+        <li>Use <strong>RAG</strong> to supply <strong>WHAT</strong> to know (live, private, checkable facts).</li>
+        <li>Many real products <strong>combine both</strong>!</li>
       </ul>
     </td>
     <td width="52%" valign="middle">
@@ -30,55 +30,55 @@
 
 ---
 
-## 2. Detailed Comparison Table
+## 2. Side-by-Side Comparison
 
-| Dimension | Fine-Tuning (SFT / RLHF) | RAG |
+| Question | Fine-Tuning (Closed-Book) | RAG (Open-Book) |
 | :--- | :--- | :--- |
-| **Updates Model Weights?** | Yes (new checkpoint) | No (uses existing LLM as-is) |
-| **Data Freshness** | Stale after training; requires retraining | Real-time / instant updates |
-| **Hallucination Control** | Still prone to guessing facts | Strongly reduced via grounding + citations |
-| **Source Citations** | Hard ("black box" memory) | Easy (links to exact file & page) |
-| **User Access Control** | Very hard (data merged in weights) | Easy (filter search by `user_role`) |
-| **Upfront Cost & Effort** | High (datasets + GPUs + evals) | Low to Medium (index + vector DB) |
+| **Changes the AI's brain?** | Yes (creates a new trained model) | No (uses any existing AI as-is) |
+| **Updating facts** | Slow — requires retraining | Instant — just update the file |
+| **Making things up (Hallucinations)** | Can still guess from memory | Much lower — anchored to the exact snippet |
+| **Showing sources / page numbers** | Very hard (memory is a black box) | Easy — points to the exact file & page |
+| **Private permissions** | Very hard to separate per user | Easy — only search files that user can access |
+| **Cost & effort to start** | High (datasets + training GPUs) | Low to medium (search index + files) |
 
 ---
 
-## 3. Decision Flowchart: Which Should You Pick?
+## 3. Simple Decision Guide: Which One Should You Pick?
 
 ```text
-                     Start: LLM isn't giving the right answer
-                                        │
-                                        ▼
-               Does it just need clearer instructions / examples?
-                     ├── YES ──► PROMPT ENGINEERING first (fastest & cheapest)
-                     └── NO
-                          │
-                          ▼
-             Is it missing PRIVATE, LIVE, or VERIFIABLE FACTS?
-                     ├── YES ──► Use RAG (Open-Book Exam)
-                     └── NO
-                          │
-                          ▼
-       Does it struggle with DOMAIN STYLE, FORMAT, or SPECIALIZED SKILL?
-                     ├── YES ──► Use FINE-TUNING (SFT / RLHF / DPO)
-                     └── BOTH? ─► COMBINE THEM! (Fine-Tuned LLM + RAG)
+                Start: The AI isn't giving the right answer
+                                    │
+                                    ▼
+              Can clearer instructions or 2–3 examples fix it?
+                  ├── YES ──► Improve your PROMPT first (fastest & cheapest)
+                  └── NO
+                       │
+                       ▼
+           Is it missing PRIVATE, LIVE, or COMPANY-SPECIFIC FACTS?
+                  ├── YES ──► Use RAG (Open-Book Exam)
+                  └── NO
+                       │
+                       ▼
+        Does it struggle with TONE, STRICT FORMAT, or SPECIALIZED STYLE?
+                  ├── YES ──► Use FINE-TUNING (SFT / RLHF)
+                  └── BOTH? ─► COMBINE THEM! (Fine-Tuned AI + RAG)
 ```
 
 ---
 
 ## 4. Real-World Examples
 
-1. **Internal HR & IT Helpdesk Bot** → **RAG** *(policies change often and need source links)*.
-2. **Strict Medical/Legal JSON Extractor** → **Fine-Tuning (SFT)** *(needs fast, consistent schema output)*.
-3. **Enterprise Customer Support AI** → **Fine-Tuning + RAG** *(SFT/RLHF for brand voice + RAG for live order status and return policy)*.
+1. **Company HR & IT Helpdesk Chatbot** → **RAG** *(policies change often and employees want links to the official doc)*.
+2. **Strict Medical or Legal Form Formatter** → **Fine-Tuning** *(needs a very specific, consistent writing style every time)*.
+3. **Customer Support AI** → **Fine-Tuning + RAG** *(Fine-Tuning for friendly brand tone + RAG for live order status and current return policies)*.
 
 ---
 
 ## 5. Quick Self-Check
 
-1. Product prices change every Friday. Fine-tune every Friday or use RAG? *(RAG — update the index instantly.)*
-2. Can RAG and Fine-Tuning be used together? *(Yes — Fine-Tuning for behavior/style, RAG for live facts.)*
+1. Your product prices change every Friday. Should you fine-tune every Friday or use RAG? *(RAG — just update the price file and search picks it up instantly.)*
+2. Can you use Fine-Tuning and RAG together? *(Yes — Fine-Tuning for style/behavior, RAG for fresh facts.)*
 
 ---
 
-[← Previous: Chapter 2 — How LLMs Work & Training](./02-how-llms-work-and-training.md) | [Home](../README.md) | [Next: Part 2 — RAG Architecture Overview →](../02-rag-from-scratch/01-rag-architecture.md)
+[← Previous: Chapter 2 — How LLMs Learn](./02-how-llms-work-and-training.md) | [Home](../README.md) | [Next: Part 2 — How RAG Works Step by Step →](../02-rag-from-scratch/01-rag-architecture.md)
